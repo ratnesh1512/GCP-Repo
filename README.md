@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # [GCP GKE Terraform on Google Kubernetes Engine DevOps SRE IaC - 40 Real-World Demos](https://stacksimplify.com/courses/gcp-gke-terraform/)
 
 [![Image](gcp-gke-terraform-2.png "GCP GKE Terraform on Google Kubernetes Engine DevOps SRE")](https://stacksimplify.com/courses/gcp-gke-terraform/)
@@ -274,3 +275,6 @@
 
 ---
 
+=======
+# GCP-Repo
+>>>>>>> origin/main
