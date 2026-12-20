@@ -40,8 +40,8 @@ steps:
   args: 
   - '-c'
   - | 
-      if [ -d "/24-GKE-Infra-DevOps-CloudBuild-GitHub/Git-Repo-files/environments/$BRANCH_NAME/" ]; then
-        cd /24-GKE-Infra-DevOps-CloudBuild-GitHub/Git-Repo-files/environments/$BRANCH_NAME
+      if [ -d "Git-Repo-files/environments/$BRANCH_NAME/" ]; then
+        cd Git-Repo-files/environments/$BRANCH_NAME
         terraform plan
       else
         for dir in environments/*/
@@ -66,8 +66,8 @@ steps:
   args: 
   - '-c'
   - | 
-      if [ -d "/24-GKE-Infra-DevOps-CloudBuild-GitHub/Git-Repo-files/environments/$BRANCH_NAME/" ]; then
-        cd /24-GKE-Infra-DevOps-CloudBuild-GitHub/Git-Repo-files/environments/$BRANCH_NAME      
+      if [ -d "Git-Repo-files/environments/$BRANCH_NAME/" ]; then
+        cd Git-Repo-files/environments/$BRANCH_NAME      
         terraform apply -auto-approve
       else
         echo "***************************** SKIPPING APPLYING *******************************"
