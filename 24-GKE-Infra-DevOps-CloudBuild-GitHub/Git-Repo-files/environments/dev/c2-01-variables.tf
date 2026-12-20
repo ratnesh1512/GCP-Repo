@@ -3,7 +3,7 @@
 variable "gcp_project" {
   description = "Project in which GCP Resources to be created"
   type = string
-  default = "kdaida123"
+  default = "project-0fca0ed3-711f-4513-a49"
 }
 
 # GCP Region
