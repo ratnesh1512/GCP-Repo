@@ -1,4 +1,4 @@
-gcp_project     = "gcplearn9"
+gcp_project     = "project-0fca0ed3-711f-4513-a49"
 gcp_region     = "us-central1"
 environment     = "dev"
 business_divsion = "hr"
