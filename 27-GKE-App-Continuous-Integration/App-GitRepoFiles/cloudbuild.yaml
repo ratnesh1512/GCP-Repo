@@ -5,8 +5,9 @@ steps:
   id: Build Docker Image
   args:
   - 'build'
-  - '-t'
+  - '-f'
   - '27-GKE-App-Continuous-Integration/App-GitRepoFiles/Dockerfile'
+  - '-t'
   - 'us-central1-docker.pkg.dev/$PROJECT_ID/myapps-repository/myapp1:latest'
   - '.'
 
