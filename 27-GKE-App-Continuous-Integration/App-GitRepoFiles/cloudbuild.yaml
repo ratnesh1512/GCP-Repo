@@ -8,7 +8,7 @@ steps:
   - '-f'
   - '27-GKE-App-Continuous-Integration/App-GitRepoFiles/Dockerfile'
   - '-t'
-  - 'us-central1-docker.pkg.dev/$PROJECT_ID/myapps-repository/myapp1:latest'
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/myapps-repository/myapp1:$SHORT_SHA'
   - '.'
 
 # This step pushes the image to Artifact Registry
@@ -18,6 +18,6 @@ steps:
   id: Push Docker Image
   args:
   - 'push'
-  - 'us-central1-docker.pkg.dev/$PROJECT_ID/myapps-repository/myapp1:latest'
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/myapps-repository/myapp1:$SHORT_SHA'
 # [END cloudbuild - Docker Image Build]
 
