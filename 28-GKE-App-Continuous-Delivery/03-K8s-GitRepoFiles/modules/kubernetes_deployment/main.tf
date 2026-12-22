@@ -22,7 +22,7 @@ resource "kubernetes_deployment_v1" "myapp1" {
       }
       spec {
         container {
-          image = "ghcr.io/stacksimplify/kubenginx:1.0.0"
+          image = "us-central1-docker.pkg.dev/project-0fca0ed3-711f-4513-a49/myapps-repository/myapp1:14def0d"
           name  = "myapp1-container"
           port {
             container_port = 80
