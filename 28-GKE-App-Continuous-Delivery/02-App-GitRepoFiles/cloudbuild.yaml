@@ -41,13 +41,13 @@ steps:
 
 # This step clones the terraform-gcp-gke-k8s-devops repository
 - name: 'gcr.io/cloud-builders/gcloud'
-  id: Clone terraform-gcp-gke-k8s-devops repository
+  id: Clone GCP-Repo repository
   entrypoint: /bin/sh
   args:
   - '-c'
   - |
-    git clone git@github.com:stacksimplify/terraform-gcp-gke-k8s-devops.git
-    cd terraform-gcp-gke-k8s-devops && \
+    git clone git@github.com:ratnesh1512/GCP-Repo.git
+    cd GCP-Repo && \
     git config user.email $(gcloud auth list --filter=status:ACTIVE --format='value(account)')
   volumes:
   - name: 'ssh'
@@ -62,23 +62,23 @@ steps:
   - '-c'
   - |
      sed "s/GOOGLE_CLOUD_PROJECT/${PROJECT_ID}/g" main.tf.tpl | \
-     sed "s/COMMIT_SHA/${SHORT_SHA}/g" > terraform-gcp-gke-k8s-devops/modules/kubernetes_deployment/main.tf
+     sed "s/COMMIT_SHA/${SHORT_SHA}/g" > GCP-Repo/modules/kubernetes_deployment/main.tf
   volumes:
   - name: 'ssh'
     path: /root/.ssh
 
 # This step pushes the manifest back to terraform-gcp-gke-k8s-devops
 - name: 'gcr.io/cloud-builders/gcloud'
-  id: Push Kubernetes manifests to terraform-gcp-gke-k8s-devops repo
+  id: Push Kubernetes manifests to GCP-Repo
   entrypoint: /bin/sh
   args:
   - '-c'
   - |
     set -x && \
-    cd terraform-gcp-gke-k8s-devops && \
+    cd GCP-Repo && \
     git add modules/kubernetes_deployment/main.tf && \
     git commit -m "Updating image us-central1-docker.pkg.dev/$PROJECT_ID/myapps-repository/myapp1:${SHORT_SHA}
-    Built from commit ${COMMIT_SHA} of repository terraform-gcp-gke-k8s-devops
+    Built from commit ${COMMIT_SHA} of repository GCP-Repo
     Author: $(git log --format='%an <%ae>' -n 1 HEAD)" && \
     git push origin main
   volumes:
