@@ -11,7 +11,7 @@ steps:
   - 'us-central1-docker.pkg.dev/$PROJECT_ID/myapps-repository/myapp1:$SHORT_SHA'
   - '.'
 
-# This step pushes the image to Artifact Registry
+# This step pushes the image to Artifact Registry with git hash as tab
 # The PROJECT_ID and SHORT_SHA variables are automatically
 # replaced by Cloud Build.
 - name: 'gcr.io/cloud-builders/docker'
