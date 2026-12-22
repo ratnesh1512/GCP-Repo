@@ -54,7 +54,7 @@ steps:
     path: /root/.ssh
 
 
-# This step generates the new manifest
+# This step generates the new manifest - testing
 - name: 'gcr.io/cloud-builders/gcloud'
   id: Generate Kubernetes manifest
   entrypoint: /bin/sh
