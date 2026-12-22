@@ -1,2 +1,2 @@
 FROM nginx
-COPY index.html /usr/share/nginx/html
+COPY 28-GKE-App-Continuous-Delivery/02-App-GitRepoFiles/index.html /usr/share/nginx/html
