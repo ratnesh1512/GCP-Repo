@@ -22,7 +22,7 @@ resource "kubernetes_deployment_v1" "myapp1" {
       }
       spec {
         container {
-          image = "us-central1-docker.pkg.dev/project-0fca0ed3-711f-4513-a49/myapps-repository/myapp1:14def0d"
+          image = "us-central1-docker.pkg.dev/project-0fca0ed3-711f-4513-a49/myapps-repository/myapp1:83c8ef2"
           name  = "myapp1-container"
           port {
             container_port = 80
