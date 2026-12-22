@@ -61,12 +61,14 @@ steps:
   args:
   - '-c'
   - |
-     sed "s/GOOGLE_CLOUD_PROJECT/${PROJECT_ID}/g" 28-GKE-App-Continuous-Delivery/02-App-GitRepoFiles/main.tf.tpl | \
-     sed "s/COMMIT_SHA/${SHORT_SHA}/g" > 28-GKE-App-Continuous-Delivery/03-K8s-GitRepoFiles/modules/kubernetes_deployment/main.tf
+      sed "s/GOOGLE_CLOUD_PROJECT/${PROJECT_ID}/g" 28-GKE-App-Continuous-Delivery/02-App-GitRepoFiles/main.tf.tpl | \
+      sed "s/COMMIT_SHA/${SHORT_SHA}/g" > GCP-Repo/28-GKE-App-Continuous-Delivery/03-K8s-GitRepoFiles/modules/kubernetes_deployment/main.tf
   volumes:
   - name: 'ssh'
     path: /root/.ssh
 
+      #  sed "s/GOOGLE_CLOUD_PROJECT/${PROJECT_ID}/g" 28-GKE-App-Continuous-Delivery/02-App-GitRepoFiles/main.tf.tpl | \
+      #  sed "s/COMMIT_SHA/${SHORT_SHA}/g" > 28-GKE-App-Continuous-Delivery/03-K8s-GitRepoFiles/modules/kubernetes_deployment/main.tf
 # This step pushes the manifest back to terraform-gcp-gke-k8s-devops
 - name: 'gcr.io/cloud-builders/gcloud'
   id: Push Kubernetes manifests to GCP-Repo
