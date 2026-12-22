@@ -1,22 +1,21 @@
 # Input Variables
 variable "deployment_name" {
   type        = string
-  description = "(Required) Kubernetes Deployment Name"
+  description = "MyFirstApp"
 }
 
 variable "namespace" {
   type        = string
   description = "(Optional) Kubernetes Deployment Name"
-  default     = "default"
+  default     = "MyFirstAppNs"
 }
 
 variable "replicas" {
   type        = number 
-  description = "(Required) Number of Replicas"
+  description = "3"
 }
 
 variable "app_name_label" {
   type        = string
-  description = "(Required) App Name label"
+  description = "MyFirstAppLBL"
 }
-
