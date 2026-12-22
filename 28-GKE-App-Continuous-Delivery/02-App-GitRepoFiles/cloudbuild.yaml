@@ -62,7 +62,7 @@ steps:
   - '-c'
   - |
      sed "s/GOOGLE_CLOUD_PROJECT/${PROJECT_ID}/g" 28-GKE-App-Continuous-Delivery/02-App-GitRepoFiles/main.tf.tpl | \
-     sed "s/COMMIT_SHA/${SHORT_SHA}/g" > 28-GKE-App-Continuous-Delivery/02-App-GitRepoFiles/modules/kubernetes_deployment/main.tf
+     sed "s/COMMIT_SHA/${SHORT_SHA}/g" > 28-GKE-App-Continuous-Delivery/03-K8s-GitRepoFiles/modules/kubernetes_deployment/main.tf
   volumes:
   - name: 'ssh'
     path: /root/.ssh
@@ -76,7 +76,7 @@ steps:
   - |
     set -x && \
     cd GCP-Repo && \
-    git add 28-GKE-App-Continuous-Delivery/02-App-GitRepoFiles/modules/kubernetes_deployment/main.tf && \
+    git add 28-GKE-App-Continuous-Delivery/03-K8s-GitRepoFiles/modules/kubernetes_deployment/main.tf && \
     git commit -m "Updating image us-central1-docker.pkg.dev/$PROJECT_ID/myapps-repository/myapp1:${SHORT_SHA}
     Built from commit ${COMMIT_SHA} of repository GCP-Repo
     Author: $(git log --format='%an <%ae>' -n 1 HEAD)" && \
